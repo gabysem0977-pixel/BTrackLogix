@@ -11,11 +11,11 @@ import base64
 # ==============================================================================
 LOGO_SVG = """
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#5B21B6"/>
+  <rect width="32" height="32" rx="7" fill="#0F2942"/>
   <path d="M7 21h12l4-6h2v6h-2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-  <circle cx="11" cy="22.5" r="2.2" fill="#EDE9FE"/>
-  <circle cx="21" cy="22.5" r="2.2" fill="#EDE9FE"/>
-  <path d="M9 11h9" stroke="#DDD6FE" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="11" cy="22.5" r="2.2" fill="#BFDBFE"/>
+  <circle cx="21" cy="22.5" r="2.2" fill="#BFDBFE"/>
+  <path d="M9 11h9" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
 """.strip()
 LOGO_DATA_URI = "data:image/svg+xml;base64," + base64.b64encode(LOGO_SVG.encode("utf-8")).decode("utf-8")
@@ -28,17 +28,17 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# 2. ESTILOS MORADO & BLANCO (TARJETAS KPI SOMBREADAS)
+# 2. ESTILOS AZUL FUERTE & BLANCO (TARJETAS KPI SOMBREADAS)
 # ==============================================================================
 st.markdown("""
 <style>
     .stApp {
-        background-color: #FAF8FF;
-        color: #1E1035;
+        background-color: #F8FAFC;
+        color: #0F172A;
     }
     section[data-testid="stSidebar"] {
         background-color: #FFFFFF;
-        border-right: 1px solid #E9D5FF;
+        border-right: 1px solid #CBD5E1;
     }
     .icon-topbar {
         display: flex;
@@ -46,11 +46,11 @@ st.markdown("""
         gap: 12px;
         padding: 0.7rem 1.1rem;
         background: #FFFFFF;
-        border: 1px solid #E9D5FF;
-        border-left: 4px solid #6D28D9;
+        border: 1px solid #CBD5E1;
+        border-left: 4px solid #0F2942;
         border-radius: 12px;
         margin-bottom: 1.1rem;
-        box-shadow: 0 4px 16px rgba(91, 33, 182, 0.08);
+        box-shadow: 0 4px 16px rgba(15, 41, 66, 0.08);
     }
     .icon-topbar img {
         width: 24px;
@@ -61,55 +61,55 @@ st.markdown("""
     .icon-title {
         font-size: 1.15rem;
         font-weight: 700;
-        color: #2E1065;
+        color: #0F2942;
         margin: 0;
         line-height: 1.2;
     }
     .icon-sub {
         font-size: 0.8rem;
-        color: #6B21A8;
+        color: #1E3A8A;
         margin: 0;
     }
     .kpi-card {
         background: #FFFFFF;
         border-radius: 12px;
         padding: 1rem 1.15rem;
-        box-shadow: 0 6px 20px rgba(76, 29, 149, 0.09);
-        border: 1px solid #EDE9FE;
-        border-top: 3px solid #7C3AED;
+        box-shadow: 0 6px 20px rgba(15, 41, 66, 0.09);
+        border: 1px solid #DBEAFE;
+        border-top: 3px solid #1D4ED8;
         height: 100%;
     }
-    .kpi-card.accent-deep  { border-top-color: #4C1D95; }
-    .kpi-card.accent-soft  { border-top-color: #9333EA; }
+    .kpi-card.accent-navy  { border-top-color: #0F2942; }
+    .kpi-card.accent-royal { border-top-color: #1E40AF; }
     .kpi-card.accent-alert { border-top-color: #BE123C; }
-    .kpi-card.accent-warn  { border-top-color: #C026D3; }
+    .kpi-card.accent-warn  { border-top-color: #1D4ED8; }
 
     .kpi-title {
         font-size: 0.72rem;
         font-weight: 700;
         text-transform: uppercase;
-        color: #6D28D9;
+        color: #1E3A8A;
         letter-spacing: 0.5px;
         margin-bottom: 0.3rem;
     }
     .kpi-value {
         font-size: 1.48rem;
         font-weight: 800;
-        color: #1E1035;
+        color: #0F172A;
         line-height: 1.15;
         margin-bottom: 0.35rem;
     }
     .kpi-sub {
         font-size: 0.78rem;
-        color: #5B4B75;
+        color: #334155;
     }
     .badge-ok {
-        background: #F3E8FF;
-        color: #5B21B6;
+        background: #DBEAFE;
+        color: #0F2942;
         padding: 1px 7px;
         border-radius: 5px;
         font-weight: 700;
-        border: 1px solid #D8B4FE;
+        border: 1px solid #93C5FD;
     }
     .badge-alert {
         background: #FFE4E6;
@@ -120,18 +120,18 @@ st.markdown("""
         border: 1px solid #FECDD3;
     }
     .badge-warn {
-        background: #FAE8FF;
-        color: #86198F;
+        background: #E0E7FF;
+        color: #1E3A8A;
         padding: 1px 7px;
         border-radius: 5px;
         font-weight: 700;
-        border: 1px solid #F5D0FE;
+        border: 1px solid #A5B4FC;
     }
 </style>
 """, unsafe_allow_html=True)
 
 PLOT_BG = "#FFFFFF"
-PURPLE_SEQ = ["#6D28D9", "#9333EA", "#4C1D95", "#C084FC", "#A855F7"]
+BLUE_SEQ = ["#0F2942", "#1D4ED8", "#1E40AF", "#3B82F6", "#60A5FA"]
 
 # ==============================================================================
 # 3. INGESTA Y HOMOLOGACIÓN
@@ -333,9 +333,9 @@ conteo_dup = int(df['Posible_Duplicado'].sum())
 
 r1 = st.columns(4)
 with r1[0]:
-    render_kpi_card("Gasto Total Flete", f"${flete_total:,.0f}", f"{(df['Flete_Analizado']>0).sum():,} cargas costeadas", "accent-deep")
+    render_kpi_card("Gasto Total Flete", f"${flete_total:,.0f}", f"{(df['Flete_Analizado']>0).sum():,} cargas costeadas", "accent-navy")
 with r1[1]:
-    render_kpi_card("Costo Logístico Total", f"${costo_total:,.0f}", f"Maniobras: <b>${maniobra_total:,.0f}</b>", "accent-soft")
+    render_kpi_card("Costo Logístico Total", f"${costo_total:,.0f}", f"Maniobras: <b>${maniobra_total:,.0f}</b>", "accent-royal")
 with r1[2]:
     render_kpi_card("% Flete vs. ODC", f"{pct_flete_odc:.2f}%", f"ODC: <b>${valor_odc/1e6:,.2f}M</b>")
 with r1[3]:
@@ -346,10 +346,10 @@ st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
 r2 = st.columns(4)
 with r2[0]:
     b_est = f"<span class='badge-ok'>Ahorro ${abs(var_est):,.0f}</span>" if var_est <= 0 else f"<span class='badge-alert'>+${var_est:,.0f}</span>"
-    render_kpi_card("Vs. Tarifario Estándar", f"${var_est:+,.0f}", b_est, "accent-deep" if var_est <= 0 else "accent-alert")
+    render_kpi_card("Vs. Tarifario Estándar", f"${var_est:+,.0f}", b_est, "accent-navy" if var_est <= 0 else "accent-alert")
 with r2[1]:
     b_cm = f"<span class='badge-ok'>Ahorro ${abs(var_cm):,.0f}</span>" if var_cm <= 0 else f"<span class='badge-alert'>+${var_cm:,.0f}</span>"
-    render_kpi_card("Vs. Tarifa CM (Tráiler)", f"${var_cm:+,.0f}", b_cm, "accent-deep" if var_cm <= 0 else "accent-alert")
+    render_kpi_card("Vs. Tarifa CM (Tráiler)", f"${var_cm:+,.0f}", b_cm, "accent-navy" if var_cm <= 0 else "accent-alert")
 with r2[2]:
     render_kpi_card("Tasa de Cierre", f"{tasa_cierre:.1f}%", f"Rechazos: <b>{(df['Estatus']=='RECHAZADO').sum()}</b>")
 with r2[3]:
@@ -358,7 +358,7 @@ with r2[3]:
 st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
 
 # ==============================================================================
-# 7. GRÁFICOS (TEMA MORADO Y BLANCO)
+# 7. GRÁFICOS (TEMA AZUL FUERTE Y BLANCO)
 # ==============================================================================
 tab1, tab2, tab3, tab4 = st.tabs([
     "Evolución Mensual",
@@ -376,14 +376,14 @@ with tab1:
     ).sort_values('Mes_Nombre')
 
     fig_mes = go.Figure()
-    fig_mes.add_trace(go.Bar(x=df_mes['Mes_Nombre'], y=df_mes['Flete'], name='Flete', marker_color='#6D28D9'))
-    fig_mes.add_trace(go.Bar(x=df_mes['Mes_Nombre'], y=df_mes['Maniobra'], name='Maniobras', marker_color='#C084FC'))
-    fig_mes.add_trace(go.Scatter(x=df_mes['Mes_Nombre'], y=df_mes['Tarimas'], name='Tarimas', yaxis='y2', mode='lines+markers', line=dict(color='#3B0764', width=2.5)))
+    fig_mes.add_trace(go.Bar(x=df_mes['Mes_Nombre'], y=df_mes['Flete'], name='Flete', marker_color='#0F2942'))
+    fig_mes.add_trace(go.Bar(x=df_mes['Mes_Nombre'], y=df_mes['Maniobra'], name='Maniobras', marker_color='#3B82F6'))
+    fig_mes.add_trace(go.Scatter(x=df_mes['Mes_Nombre'], y=df_mes['Tarimas'], name='Tarimas', yaxis='y2', mode='lines+markers', line=dict(color='#1D4ED8', width=2.5)))
     fig_mes.update_layout(
         barmode='stack',
         paper_bgcolor=PLOT_BG, plot_bgcolor=PLOT_BG,
-        font=dict(color='#2E1065'),
-        yaxis=dict(title="MXN", gridcolor='#F3E8FF'),
+        font=dict(color='#0F2942'),
+        yaxis=dict(title="MXN", gridcolor='#E2E8F0'),
         yaxis2=dict(title="Tarimas", overlaying='y', side='right', showgrid=False),
         height=400, margin=dict(l=15, r=15, t=30, b=15)
     )
@@ -391,8 +391,8 @@ with tab1:
 
     df_u = df.groupby('TIPO DE UNIDAD', dropna=False, as_index=False)['Flete_Analizado'].sum()
     df_u['TIPO DE UNIDAD'] = df_u['TIPO DE UNIDAD'].fillna('SIN ESPECIFICAR')
-    fig_u = px.pie(df_u, values='Flete_Analizado', names='TIPO DE UNIDAD', hole=0.55, color_discrete_sequence=PURPLE_SEQ)
-    fig_u.update_layout(paper_bgcolor=PLOT_BG, font=dict(color='#2E1065'), height=400, margin=dict(l=10, r=10, t=30, b=10))
+    fig_u = px.pie(df_u, values='Flete_Analizado', names='TIPO DE UNIDAD', hole=0.55, color_discrete_sequence=BLUE_SEQ)
+    fig_u.update_layout(paper_bgcolor=PLOT_BG, font=dict(color='#0F2942'), height=400, margin=dict(l=10, r=10, t=30, b=10))
     c_r.plotly_chart(fig_u, use_container_width=True)
 
 with tab2:
@@ -406,9 +406,9 @@ with tab2:
     df_r['Tipo'] = np.where(df_r['Desviacion'] > 0, 'Sobrecosto', 'Ahorro')
     fig_r = px.bar(
         df_r, x='Desviacion', y='Ruta', color='Tipo', orientation='h',
-        color_discrete_map={'Sobrecosto': '#BE123C', 'Ahorro': '#7C3AED'}
+        color_discrete_map={'Sobrecosto': '#BE123C', 'Ahorro': '#1D4ED8'}
     )
-    fig_r.update_layout(paper_bgcolor=PLOT_BG, plot_bgcolor=PLOT_BG, font=dict(color='#2E1065'), height=500, xaxis=dict(gridcolor='#F3E8FF'))
+    fig_r.update_layout(paper_bgcolor=PLOT_BG, plot_bgcolor=PLOT_BG, font=dict(color='#0F2942'), height=500, xaxis=dict(gridcolor='#E2E8F0'))
     st.plotly_chart(fig_r, use_container_width=True)
 
 with tab3:
@@ -419,9 +419,9 @@ with tab3:
     ).sort_values('Flete', ascending=False)
     fig_c = px.bar(
         df_c.head(12).sort_values('Flete'), x='Flete', y='LINEA DE TRANSPORTE', orientation='h',
-        color='Flete', color_continuous_scale=['#EDE9FE', '#7C3AED', '#3B0764']
+        color='Flete', color_continuous_scale=['#DBEAFE', '#1D4ED8', '#0F2942']
     )
-    fig_c.update_layout(paper_bgcolor=PLOT_BG, plot_bgcolor=PLOT_BG, font=dict(color='#2E1065'), height=440, xaxis=dict(gridcolor='#F3E8FF'))
+    fig_c.update_layout(paper_bgcolor=PLOT_BG, plot_bgcolor=PLOT_BG, font=dict(color='#0F2942'), height=440, xaxis=dict(gridcolor='#E2E8F0'))
     st.plotly_chart(fig_c, use_container_width=True)
     st.dataframe(df_c, use_container_width=True, hide_index=True)
 
